@@ -48,3 +48,60 @@ Looking for dan (not there):
 | 2 | 2 | 2 | cy | cy < dan, low = 3 |
 
 Now low > high, return -1. 6 comparisons.
+
+## Flowcharts
+
+### Selection sort
+
+```mermaid
+flowchart TD
+    A(["selection_sort(data, count, before, comparisons)"]) --> B["i = 0"]
+    B --> C{"i < count - 1?"}
+    C -->|no| K(["return"])
+    C -->|yes| D["best = i<br/>j = i + 1"]
+    D --> E{"j < count?"}
+    E -->|yes| F["comparisons + 1"]
+    F --> G{"before(data[j], data[best])?"}
+    G -->|yes| H["best = j"]
+    G -->|no| I["j = j + 1"]
+    H --> I
+    I --> E
+    E -->|no| J["swap data[i] and data[best] if best is not i<br/>i = i + 1"]
+    J --> C
+```
+
+### Insertion sort
+
+```mermaid
+flowchart TD
+    A(["insertion_sort(data, count, before, comparisons)"]) --> B["i = 1"]
+    B --> C{"i < count?"}
+    C -->|no| J(["return"])
+    C -->|yes| D["current = data[i]<br/>j = i"]
+    D --> E{"j > 0?"}
+    E -->|no| I["data[j] = current<br/>i = i + 1"]
+    E -->|yes| F["comparisons + 1"]
+    F --> G{"before(current, data[j - 1])?"}
+    G -->|no| I
+    G -->|yes| H["data[j] = data[j - 1]<br/>j = j - 1"]
+    H --> E
+    I --> C
+```
+
+### Binary search
+
+```mermaid
+flowchart TD
+    A(["binary_search_name(data, count, name, comparisons)"]) --> B["low = 0<br/>high = count - 1"]
+    B --> C{"low <= high?"}
+    C -->|no| D(["return -1"])
+    C -->|yes| E["mid = low + (high - low) / 2<br/>comparisons + 1"]
+    E --> F{"data[mid].name == name?"}
+    F -->|yes| G(["return mid"])
+    F -->|no| H["comparisons + 1"]
+    H --> I{"data[mid].name < name?"}
+    I -->|yes| J["low = mid + 1"]
+    I -->|no| K["high = mid - 1"]
+    J --> C
+    K --> C
+```
