@@ -106,10 +106,20 @@ int linear_search_name(const ScoreEntry *data, int count,
 
 int binary_search_name(const ScoreEntry *data, int count,
                        const std::string &name, long &comparisons) {
-  // TODO (Task 3)
-  (void)data;
-  (void)count;
-  (void)name;
-  (void)comparisons;
+  int low = 0;
+  int high = count - 1;
+  while (low <= high) {
+    const int mid = low + (high - low) / 2;
+    ++comparisons;
+    if (data[mid].name == name) {
+      return mid;
+    }
+    ++comparisons;
+    if (data[mid].name < name) {
+      low = mid + 1;
+    } else {
+      high = mid - 1;
+    }
+  }
   return -1;
 }
