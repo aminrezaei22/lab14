@@ -68,11 +68,20 @@ void merge_sort(ScoreEntry *data, int count, Comparator before,
 
 void selection_sort(ScoreEntry *data, int count, Comparator before,
                     long &comparisons) {
-  // TODO (Task 2)
-  (void)data;
-  (void)count;
-  (void)before;
-  (void)comparisons;
+  for (int i = 0; i < count - 1; ++i) {
+    int best = i;
+    for (int j = i + 1; j < count; ++j) {
+      ++comparisons;
+      if (before(data[j], data[best])) {
+        best = j;
+      }
+    }
+    if (best != i) {
+      const ScoreEntry held = data[i];
+      data[i] = data[best];
+      data[best] = held;
+    }
+  }
 }
 
 void insertion_sort(ScoreEntry *data, int count, Comparator before,
@@ -86,11 +95,12 @@ void insertion_sort(ScoreEntry *data, int count, Comparator before,
 
 int linear_search_name(const ScoreEntry *data, int count,
                        const std::string &name, long &comparisons) {
-  // TODO (Task 2)
-  (void)data;
-  (void)count;
-  (void)name;
-  (void)comparisons;
+  for (int i = 0; i < count; ++i) {
+    ++comparisons;
+    if (data[i].name == name) {
+      return i;
+    }
+  }
   return -1;
 }
 
