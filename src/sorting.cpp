@@ -63,7 +63,6 @@ void merge_sort(ScoreEntry *data, int count, Comparator before,
 }
 
 // ---- yours (Lab 14) --------------------------------------------------------
-// Each function below is a stub so the program builds. Replace the bodies.
 // Counting convention: see sorting.h.
 
 void selection_sort(ScoreEntry *data, int count, Comparator before,
@@ -86,11 +85,19 @@ void selection_sort(ScoreEntry *data, int count, Comparator before,
 
 void insertion_sort(ScoreEntry *data, int count, Comparator before,
                     long &comparisons) {
-  // TODO (Task 5): shift elements; do not swap.
-  (void)data;
-  (void)count;
-  (void)before;
-  (void)comparisons;
+  for (int i = 1; i < count; ++i) {
+    const ScoreEntry current = data[i];
+    int j = i;
+    while (j > 0) {
+      ++comparisons;
+      if (!before(current, data[j - 1])) {
+        break;
+      }
+      data[j] = data[j - 1];
+      --j;
+    }
+    data[j] = current;
+  }
 }
 
 int linear_search_name(const ScoreEntry *data, int count,
